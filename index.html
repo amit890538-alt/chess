@@ -45,11 +45,11 @@ background:linear-gradient(112deg,transparent 40%,#9b948540 43%,transparent 47%)
 </style></head><body><main>
 <div class="top"><button id="lang"></button><button id="snd"></button></div>
 <header><div class="crown">♛</div><h1 data-t="title">Power Storm</h1><div class="tag" data-t="tag"></div></header>
-<section id="setup">
+<section id="setup"><div id="profile" class="card hide"><div class="me"><img id="pPic" alt="" referrerpolicy="no-referrer"><b id="pName"></b></div><small><span id="pCount">0</span> <span data-t="followers"></span></small><button class="main" id="pFollow"></button><button id="pClose" data-t="close" style="margin-top:8px"></button></div>
 <div class="card"><h3 data-t="onTitle"></h3><div id="me" class="me hide"><img id="mePic" alt="" referrerpolicy="no-referrer"><b id="meName"></b></div>
 <small id="onInfo" data-t="onInfo"></small><button class="main" id="login" data-t="login"></button>
 <button class="main hide" id="invite" data-t="invite"></button><button class="main hide" id="join" data-t="join"></button>
-<button class="hide" id="logout" data-t="logout" style="margin-top:8px"></button></div>
+<div id="social" class="hide" style="margin-top:10px"><div class="stats"><div><b id="nFollowers">0</b><span data-t="followers"></span></div><div><b id="nFollowing">0</b><span data-t="following"></span></div></div><div id="followList"></div><button class="main" id="shareMe" data-t="shareMe"></button></div><button class="hide" id="logout" data-t="logout" style="margin-top:8px"></button></div>
 <div class="card"><div class="stats"><div><b id="stStreak">0</b><span data-t="streak"></span></div><div><b id="stCoins">0</b><span data-t="coins"></span></div><div><b id="stWins">0</b><span data-t="wins"></span></div></div></div>
 <div class="card"><h3 data-t="goals"></h3><div id="goals"></div><small data-t="local"></small></div>
 <div class="card"><h3 data-t="opp"></h3><div class="row seg"><button id="vsC" class="on" data-t="vsC"></button><button id="vsF" data-t="vsF"></button></div>
@@ -70,7 +70,7 @@ background:linear-gradient(112deg,transparent 40%,#9b948540 43%,transparent 47%)
 <div class="card bar" id="barBot" style="margin-top:8px"></div>
 <div id="share" class="card hide" style="margin-top:8px"><small data-t="waitFriend"></small><input type="text" id="link" readonly><button class="main" id="copy" data-t="copy"></button></div>
 <div id="turn"></div><div id="msg" aria-live="polite"></div>
-<div class="row"><button id="power"></button><button id="flip" data-t="flip"></button><button id="resign" data-t="resign"></button><button id="again" data-t="menu"></button></div>
+<div class="row"><button id="power"></button><button id="follow" class="hide"></button><button id="flip" data-t="flip"></button><button id="resign" data-t="resign"></button><button id="again" data-t="menu"></button></div>
 <div id="chat" class="card hide" style="margin-top:12px"><h3 data-t="chat"></h3><div id="chatLog" aria-live="polite"></div>
 <form id="chatForm"><input type="text" id="chatIn" maxlength="200" autocomplete="off"><button data-t="send"></button></form></div>
 </section>
@@ -175,8 +175,8 @@ function finishTurn(s){
 }
 
 const G={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'},VAL={p:100,n:320,b:330,r:500,q:900,k:20000};
-const L={en:{onTitle:'Play online with a friend',onInfo:'Sign in, send the link, and play from two phones.',login:'Sign in with Google',logout:'Sign out',invite:'Create invite link',join:'Join the game',waitFriend:'Send this link to your friend. The game starts when they join.',copy:'Share link',chat:'Chat',send:'Send',opp2:'Waiting for your opponent…',full:'This game is already full.',nogame:'This invite link is not valid.',err:'Something went wrong: ',title:'Power Storm',jodiN:'Team Play (2 vs 2)',shaktiN:'Secret Powers',toofanN:'Board Storm',tag:'Chess where the board fights back',streak:'Daily streak',coins:'Coins',wins:'Wins',goals:'Daily goals',local:'Progress is saved on this device only.',opp:'Choose your opponent',vsC:'Computer',vsF:'Friends',easy:'Easy',medium:'Medium',hard:'Hard',nameW:'White player',nameB:'Black player',mateW:"White's partner",mateB:"Black's partner",jodi:'Teammates take turns moving. No discussing moves!',rules:'Game modes',shakti:'Each side secretly picks one power to use once per game.',toofan:'Every 5 moves, two squares are blocked and two portals open.',start:'Start game',secret:'Keep your choice hidden from your opponent.',ready:'Show me the powers',pick:'choose your power',flip:'⟳ Flip board',resign:'⚑ Resign',menu:'Menu',power:'⚡ Use power',used:'⚡ Power used',turn:"'s turn",storm:'Next storm in',mv:'move(s)',think:'Computer is thinking…',tap:'Tap a piece to move.',check:'Check!',stormMsg:'🌪️ Storm! The board changed.',frozen:'❄️ This piece is frozen.',froze:'❄️ Frozen. Now make your move.',promo:'Promote to:',mate:'wins by checkmate! ♛',res:'wins by resignation',stale:'Draw (stalemate)',bare:'Draw (only kings left)',white:'White',black:'Black',comp:'Computer',g_play:'Finish one game (10+ moves)',g_take:'Capture 8 pieces against the computer',g_power:'Use a power',g_win:'Beat the computer',p:'Pawn',n:'Knight',b:'Bishop',r:'Rook',q:'Queen',k:'King',back:['Pawn Retreat','Move one of your pawns back 1 square. Counts as your move.'],freeze:['Freeze','Freeze an enemy piece (not the King) for its next turn, then make your move.'],revive:['Knight Returns','Bring a lost knight back to your first 2 rows. Counts as your move.']},
-hi:{onTitle:'Dost ke saath online khelo',onInfo:'Login karo, link bhejo, do phone se khelo.',login:'Google se login karo',logout:'Logout',invite:'Invite link banao',join:'Game join karo',waitFriend:'Yeh link dost ko bhejo. Uske aate hi game shuru hoga.',copy:'Link bhejo',chat:'Chat',send:'Bhejo',opp2:'Dost ki chaal ka intezaar…',full:'Is game mein dono jagah bhar chuki hain.',nogame:'Yeh invite link sahi nahi hai.',err:'Kuch gadbad hui: ',title:'Shakti Toofan',jodiN:'Jodi (2 vs 2)',shaktiN:'Shakti',toofanN:'Toofan',tag:'Woh chess jahan board bhi ladta hai',streak:'Din ki streak',coins:'Coins',wins:'Jeet',goals:'Aaj ke goals',local:'Progress sirf isi device par save hoti hai.',opp:'Saamne kaun',vsC:'Computer se',vsF:'Dost se',easy:'Aasan',medium:'Medium',hard:'Mushkil',nameW:'Safed player',nameB:'Kaala player',mateW:'Safed ka saathi',mateB:'Kaale ka saathi',jodi:'Saathi bari-bari chalte hain. Baat mana hai!',rules:'Special rules',shakti:'Har team ek gupt power chunti hai, ek baar chalegi.',toofan:'Har 5 chaal baad 2 khaane band, 2 portal khulte hain.',start:'Game shuru karo',secret:'Doosri team na dekhe.',ready:'Main tayyar hoon, powers dikhao',pick:'power chuno',flip:'⟳ Ghumao',resign:'⚑ Haar maano',menu:'Menu',power:'⚡ Meri Shakti',used:'⚡ Shakti use ho gayi',turn:' ki chaal',storm:'Toofan',mv:'chaal baad',think:'Computer soch raha hai…',tap:'Piece par tap karo.',check:'Shah!',stormMsg:'🌪️ Toofan aaya! Board badal gaya.',frozen:'❄️ Yeh piece jama hua hai.',froze:'❄️ Freeze lag gaya. Ab apni chaal chalo.',promo:'Pyada kya banega:',mate:'checkmate se jeeta! ♛',res:'jeeta (saamne wale ne haar maani)',stale:'Barabari (stalemate)',bare:'Barabari (sirf Raja bache)',white:'Safed',black:'Kaala',comp:'Computer',g_play:'1 game poora karo (10+ chaal)',g_take:'Computer ke 8 pieces maaro',g_power:'Ek power use karo',g_win:'Computer ko harao',p:'Pyada',n:'Ghoda',b:'Oont',r:'Haathi',q:'Wazir',k:'Raja',back:['Ulta Pyada','Apna ek pyada 1 khaana peeche le jao. Yeh aapki chaal ginegi.'],freeze:['Freeze','Dushman ka ek piece (Raja nahi) 1 chaal ke liye jama do, phir apni chaal chalo.'],revive:['Ghoda Wapsi','Mara hua ghoda apni pehli 2 line mein wapas lao. Yeh aapki chaal ginegi.']}};
+const L={en:{onTitle:'Play online with a friend',onInfo:'Sign in, send the link, and play from two phones.',login:'Sign in with Google',logout:'Sign out',invite:'Create invite link',join:'Join the game',waitFriend:'Send this link to your friend. The game starts when they join.',copy:'Share link',chat:'Chat',send:'Send',opp2:'Waiting for your opponent…',full:'This game is already full.',nogame:'This invite link is not valid.',err:'Something went wrong: ',followers:'Followers',following:'Following',follow:'➕ Follow',unfollow:'✓ Following',shareMe:'Share my profile',close:'Close',signFirst:'Sign in to follow',title:'Power Storm',jodiN:'Team Play (2 vs 2)',shaktiN:'Secret Powers',toofanN:'Board Storm',tag:'Chess where the board fights back',streak:'Daily streak',coins:'Coins',wins:'Wins',goals:'Daily goals',local:'Progress is saved on this device only.',opp:'Choose your opponent',vsC:'Computer',vsF:'Friends',easy:'Easy',medium:'Medium',hard:'Hard',nameW:'White player',nameB:'Black player',mateW:"White's partner",mateB:"Black's partner",jodi:'Teammates take turns moving. No discussing moves!',rules:'Game modes',shakti:'Each side secretly picks one power to use once per game.',toofan:'Every 5 moves, two squares are blocked and two portals open.',start:'Start game',secret:'Keep your choice hidden from your opponent.',ready:'Show me the powers',pick:'choose your power',flip:'⟳ Flip board',resign:'⚑ Resign',menu:'Menu',power:'⚡ Use power',used:'⚡ Power used',turn:"'s turn",storm:'Next storm in',mv:'move(s)',think:'Computer is thinking…',tap:'Tap a piece to move.',check:'Check!',stormMsg:'🌪️ Storm! The board changed.',frozen:'❄️ This piece is frozen.',froze:'❄️ Frozen. Now make your move.',promo:'Promote to:',mate:'wins by checkmate! ♛',res:'wins by resignation',stale:'Draw (stalemate)',bare:'Draw (only kings left)',white:'White',black:'Black',comp:'Computer',g_play:'Finish one game (10+ moves)',g_take:'Capture 8 pieces against the computer',g_power:'Use a power',g_win:'Beat the computer',p:'Pawn',n:'Knight',b:'Bishop',r:'Rook',q:'Queen',k:'King',back:['Pawn Retreat','Move one of your pawns back 1 square. Counts as your move.'],freeze:['Freeze','Freeze an enemy piece (not the King) for its next turn, then make your move.'],revive:['Knight Returns','Bring a lost knight back to your first 2 rows. Counts as your move.']},
+hi:{onTitle:'Dost ke saath online khelo',onInfo:'Login karo, link bhejo, do phone se khelo.',login:'Google se login karo',logout:'Logout',invite:'Invite link banao',join:'Game join karo',waitFriend:'Yeh link dost ko bhejo. Uske aate hi game shuru hoga.',copy:'Link bhejo',chat:'Chat',send:'Bhejo',opp2:'Dost ki chaal ka intezaar…',full:'Is game mein dono jagah bhar chuki hain.',nogame:'Yeh invite link sahi nahi hai.',err:'Kuch gadbad hui: ',followers:'Followers',following:'Following',follow:'➕ Follow karo',unfollow:'✓ Follow kiya hua',shareMe:'Meri profile bhejo',close:'Band karo',signFirst:'Follow ke liye login karo',title:'Shakti Toofan',jodiN:'Jodi (2 vs 2)',shaktiN:'Shakti',toofanN:'Toofan',tag:'Woh chess jahan board bhi ladta hai',streak:'Din ki streak',coins:'Coins',wins:'Jeet',goals:'Aaj ke goals',local:'Progress sirf isi device par save hoti hai.',opp:'Saamne kaun',vsC:'Computer se',vsF:'Dost se',easy:'Aasan',medium:'Medium',hard:'Mushkil',nameW:'Safed player',nameB:'Kaala player',mateW:'Safed ka saathi',mateB:'Kaale ka saathi',jodi:'Saathi bari-bari chalte hain. Baat mana hai!',rules:'Special rules',shakti:'Har team ek gupt power chunti hai, ek baar chalegi.',toofan:'Har 5 chaal baad 2 khaane band, 2 portal khulte hain.',start:'Game shuru karo',secret:'Doosri team na dekhe.',ready:'Main tayyar hoon, powers dikhao',pick:'power chuno',flip:'⟳ Ghumao',resign:'⚑ Haar maano',menu:'Menu',power:'⚡ Meri Shakti',used:'⚡ Shakti use ho gayi',turn:' ki chaal',storm:'Toofan',mv:'chaal baad',think:'Computer soch raha hai…',tap:'Piece par tap karo.',check:'Shah!',stormMsg:'🌪️ Toofan aaya! Board badal gaya.',frozen:'❄️ Yeh piece jama hua hai.',froze:'❄️ Freeze lag gaya. Ab apni chaal chalo.',promo:'Pyada kya banega:',mate:'checkmate se jeeta! ♛',res:'jeeta (saamne wale ne haar maani)',stale:'Barabari (stalemate)',bare:'Barabari (sirf Raja bache)',white:'Safed',black:'Kaala',comp:'Computer',g_play:'1 game poora karo (10+ chaal)',g_take:'Computer ke 8 pieces maaro',g_power:'Ek power use karo',g_win:'Computer ko harao',p:'Pyada',n:'Ghoda',b:'Oont',r:'Haathi',q:'Wazir',k:'Raja',back:['Ulta Pyada','Apna ek pyada 1 khaana peeche le jao. Yeh aapki chaal ginegi.'],freeze:['Freeze','Dushman ka ek piece (Raja nahi) 1 chaal ke liye jama do, phir apni chaal chalo.'],revive:['Ghoda Wapsi','Mara hua ghoda apni pehli 2 line mein wapas lao. Yeh aapki chaal ginegi.']}};
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let lang=load('stc-lang','en'),sound=load('stc-sound',true),S,flipped=false,sel=null,mode=null,shown=[],cpu=true,online=null,level=2,timer=null,note='';
@@ -329,7 +329,7 @@ function words(){
  $('lang').textContent=lang==='en'?'🌐 Hinglish':'🌐 English';$('snd').textContent=sound?'🔊':'🔇';$('snd').setAttribute('aria-label','Sound');
  home();if(S&&!$('game').classList.contains('hide'))render();
 }
-$('lang').onclick=()=>{lang=lang==='en'?'hi':'en';store('stc-lang',lang);words();if(!$('pick').classList.contains('hide'))choose(S.power.w?'b':'w');};
+$('lang').onclick=()=>{setTimeout(()=>window.net&&window.net.words());lang=lang==='en'?'hi':'en';store('stc-lang',lang);words();if(!$('pick').classList.contains('hide'))choose(S.power.w?'b':'w');};
 $('snd').onclick=()=>{sound=!sound;store('stc-sound',sound);words();sfx('move');};
 function opp(c){cpu=c;$('vsC').classList.toggle('on',c);$('vsF').classList.toggle('on',!c);$('levels').classList.toggle('hide',!c);$('friend').classList.toggle('hide',c);}
 $('vsC').onclick=()=>opp(true);$('vsF').onclick=()=>opp(false);
@@ -351,7 +351,7 @@ words();
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import {getFirestore,doc,collection,getDoc,setDoc,updateDoc,addDoc,onSnapshot,query,orderBy,limitToLast,serverTimestamp,runTransaction} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import {getFirestore,doc,collection,getDoc,setDoc,updateDoc,addDoc,onSnapshot,query,orderBy,limitToLast,serverTimestamp,runTransaction,deleteDoc} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 const app=initializeApp({apiKey:"AIzaSyArkcNSl9BS5REFz1uhBYQmBqkeZZFlQIo",authDomain:"power-storm-chess-933ba.firebaseapp.com",projectId:"power-storm-chess-933ba",storageBucket:"power-storm-chess-933ba.firebasestorage.app",messagingSenderId:"293403664931",appId:"1:293403664931:web:1bdabbca1a5db887f54796"});
 const auth=getAuth(app),db=getFirestore(app);
 let user=null,stops=[],invited=new URLSearchParams(location.search).get('game');
@@ -359,10 +359,12 @@ const fail=e=>alert(T('err')+(e.code||e.message));
 const myName=()=>(user.displayName||'Player').split(' ')[0].slice(0,14);
 const show=(id,yes)=>$(id).classList.toggle('hide',!yes);
 
+let mine=new Map(),viewed=new URLSearchParams(location.search).get('user'),viewStop=[],meStop=[];
 onAuthStateChanged(auth,u=>{
  user=u;show('me',u);show('onInfo',!u);show('login',!u);show('logout',u);show('invite',u&&!invited);show('join',u&&invited);
  if(u){$('meName').textContent=u.displayName||'Player';$('mePic').src=u.photoURL||'';
   setDoc(doc(db,'users',u.uid),{name:myName(),photo:u.photoURL||''},{merge:true}).catch(fail);}
+ watchMe();
 });
 $('login').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
 $('logout').onclick=()=>signOut(auth);
@@ -405,7 +407,7 @@ function open_(id,color){
  let seen=-1;
  stops.push(onSnapshot(doc(db,'games',id),snap=>{
   const g=snap.data();if(!g||!online)return;
-  const remote=JSON.parse(g.state),wasReady=online.ready;online.ready=!!g.b;show('share',!g.b);
+  const remote=JSON.parse(g.state),wasReady=online.ready;online.ready=!!g.b;show('share',!g.b);online.opp=color==='w'?g.b:g.w;online.oppName=color==='w'?g.bName:g.wName;social();
   if(remote.rev>seen){
    const first=seen<0,ended=remote.over&&!(S&&S.over);
    if(first||remote.rev>S.rev){S=remote;sel=mode=null;note=S.note||'tap';
@@ -422,9 +424,45 @@ function open_(id,color){
   log.scrollTop=log.scrollHeight;
  },e=>{if(online&&online.ready)fail(e);}));
 }
-function leave(){stops.forEach(f=>f());stops=[];online=null;invited=null;show('chat',false);show('share',false);history.replaceState(null,'',location.pathname);show('invite',!!user);show('join',false);}
+function leave(){stops.forEach(f=>f());stops=[];online=null;invited=null;show('chat',false);show('share',false);history.replaceState(null,'',location.pathname);show('invite',!!user);show('join',false);show('follow',false);}
 function push(){updateDoc(doc(db,'games',online.id),{state:JSON.stringify(S)}).catch(fail);}
-window.net={push,leave};
+// --- profile and follow
+function followBtn(btn,id,name){
+ const on=mine.has(id);btn.textContent=(on?T('unfollow'):T('follow'))+(name?' '+name:'');btn.classList.toggle('on',on);
+ btn.onclick=async()=>{if(!user)return $('login').click();btn.disabled=true;
+  const a=doc(db,'users',id,'followers',user.uid),b=doc(db,'users',user.uid,'following',id);
+  try{if(mine.has(id)){await deleteDoc(a);await deleteDoc(b);}else{await setDoc(a,{name:myName()});await setDoc(b,{uid:id});}}catch(e){fail(e);}
+  btn.disabled=false;};
+}
+function social(){
+ if(viewed&&user&&viewed!==user.uid)followBtn($('pFollow'),viewed,'');
+ else{$('pFollow').textContent=user?T('shareMe'):T('signFirst');$('pFollow').classList.remove('on');$('pFollow').onclick=()=>user?shareProfile():$('login').click();}
+ const opp=online&&online.opp;show('follow',!!opp);if(opp)followBtn($('follow'),opp,online.oppName);
+ $('nFollowing').textContent=mine.size;
+}
+async function shareProfile(){const url=location.origin+location.pathname+'?user='+user.uid;try{if(navigator.share)await navigator.share({title:'Power Storm Chess',url});else{await navigator.clipboard.writeText(url);alert(url);}}catch(e){}}
+$('shareMe').onclick=shareProfile;
+async function openProfile(id){
+ viewStop.forEach(f=>f());viewStop=[];viewed=id;
+ try{const snap=await getDoc(doc(db,'users',id));if(!snap.exists())return;const p=snap.data();
+  $('pName').textContent=p.name;$('pPic').src=p.photo||'';show('profile',true);
+  viewStop.push(onSnapshot(collection(db,'users',id,'followers'),q=>$('pCount').textContent=q.size,fail));social();
+ }catch(e){fail(e);}
+}
+$('pClose').onclick=()=>{show('profile',false);viewStop.forEach(f=>f());viewStop=[];viewed=null;history.replaceState(null,'',location.pathname);};
+function watchMe(){
+ meStop.forEach(f=>f());meStop=[];mine=new Map();show('social',!!user);
+ if(!user){social();return;}
+ meStop.push(onSnapshot(collection(db,'users',user.uid,'followers'),q=>$('nFollowers').textContent=q.size,fail));
+ meStop.push(onSnapshot(collection(db,'users',user.uid,'following'),async q=>{
+  const ids=[];q.forEach(d=>ids.push(d.data().uid));mine=new Map(ids.map(i=>[i,'']));social();
+  const people=await Promise.all(ids.map(async i=>[i,(await getDoc(doc(db,'users',i))).data()]));
+  const list=$('followList');list.textContent='';
+  for(const[i,p]of people){if(!p)continue;const b=document.createElement('button');b.textContent=p.name;b.style.margin='6px 6px 0 0';b.onclick=()=>openProfile(i);list.appendChild(b);}
+ },fail));
+ if(viewed)openProfile(viewed);
+}
+window.net={push,leave,words:social};
 $('chatForm').onsubmit=e=>{e.preventDefault();const text=$('chatIn').value.trim();if(!text||!online)return;$('chatIn').value='';
  addDoc(collection(db,'games',online.id,'chat'),{uid:user.uid,name:myName(),text,at:serverTimestamp()}).catch(fail);};
 $('copy').onclick=async()=>{const url=$('link').value;try{if(navigator.share)await navigator.share({title:'Power Storm Chess',url});else{await navigator.clipboard.writeText(url);$('copy').textContent='✅';}}catch(e){$('link').select();}};
