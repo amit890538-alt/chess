@@ -233,7 +233,7 @@ function search(s,depth,a,b){
  return a;
 }
 function cpuTurn(){
- if(!S||S.over||human())return;
+ if(online||!cpu||!S||S.over||human())return;
  if(S.Sh&&!S.used.b){const pm=powerMoves(S);
   if(S.power.b==='freeze'&&S.ply>6){const t=pm.filter(m=>['q','r'].includes(S.b[m.to[0]][m.to[1]].t));if(t.length){S.pending=t[0].to;S.used.b=true;sfx('freeze');}}
   if(S.power.b==='revive'&&pm.length){return commit(pm[Math.random()*pm.length|0]);}}
@@ -265,7 +265,7 @@ function commit(m){
   if(to&&to.animate){const a=from.getBoundingClientRect(),b=to.parentElement.getBoundingClientRect();to.animate([{transform:`translate(${a.x-b.x}px,${a.y-b.y}px)`},{transform:'none'}],{duration:220,easing:'ease-out'});}}
  next();
 }
-function next(){clearTimeout(timer);if(S&&!S.over&&!human())timer=setTimeout(cpuTurn,450);}
+function next(){clearTimeout(timer);if(!online&&cpu&&S&&!S.over&&!human())timer=setTimeout(cpuTurn,450);}
 function gameOver(){
  sfx(cpu&&S.over.win==='b'?'lose':'win');
  if(S.ply>=10){progress('play');if(P.last!==day()){P.streak=P.last===day(1)?P.streak+1:1;P.last=day();}}
