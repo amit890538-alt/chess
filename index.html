@@ -39,7 +39,18 @@ background:linear-gradient(112deg,transparent 40%,#9b948540 43%,transparent 47%)
 .frozen{filter:drop-shadow(0 0 6px #4fd6ff)}
 #turn{text-align:center;font-size:1.05rem;margin-top:10px}#msg{text-align:center;color:var(--gold);min-height:1.5em;margin:8px 0}
 .hide{display:none!important}body.playing header{display:none}
-#over{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}#over .card{max-width:340px;width:100%;text-align:center;background:#1c1a1e}#overText{font-size:1.4rem;color:var(--gold);margin:10px 0}body.playing #special{visibility:hidden}.me{display:flex;align-items:center;gap:10px;margin-bottom:8px}.me img{width:40px;height:40px;border-radius:50%}
+#over{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}#over .card{max-width:340px;width:100%;text-align:center;background:#1c1a1e}#overText{font-size:1.4rem;color:var(--gold);margin:10px 0}body.playing #special{visibility:hidden}#frame{position:relative;margin:18px 0 0;padding:24px 18px 28px;border-radius:8px;background:repeating-linear-gradient(92deg,#1a1210 0 7px,#241915 7px 11px,#150f0d 11px 19px);box-shadow:0 14px 0 #0b0706,0 30px 45px #000c;transform:perspective(1100px) rotateX(24deg);transform-origin:50% 100%;margin-top:-4%;margin-bottom:18px}
+#board{border:2px solid #e8d7a8;overflow:visible}
+.sq{overflow:visible;background:repeating-linear-gradient(93deg,#0000 0 5px,#8a5a2a26 5px 7px,#0000 7px 13px),linear-gradient(160deg,#eccb96,#d3a86c)}
+.sq.d{background:repeating-linear-gradient(87deg,#0000 0 6px,#ffffff10 6px 8px,#0000 8px 15px),linear-gradient(160deg,#2b1d17,#120b09)}
+.p{position:absolute;left:7%;width:86%;height:142%;bottom:7%;text-shadow:none}
+.p svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(3px 3px 2px #0009)}
+.w{--c1:#ffffff;--c2:#e4e0d6;--c3:#8f897c;--edge:#4d483f}
+.b{--c1:#8fb4d6;--c2:#3d678f;--c3:#122b45;--edge:#0a1826}
+#board.gold .w{--c1:#fff6c9;--c2:#e9bd4f;--c3:#8a6414;--edge:#4a3405}
+#board.gold .b{--c1:#b58b52;--c2:#6b4517;--c3:#2a1a05;--edge:#120a00}
+.coord{position:absolute;color:#e8d7a8;font:bold 12px Georgia,serif;transform:translate(-50%,-50%)}
+.me{display:flex;align-items:center;gap:10px;margin-bottom:8px}.me img{width:40px;height:40px;border-radius:50%}
 #chatLog{max-height:180px;overflow-y:auto;margin-bottom:8px;overflow-wrap:anywhere}#chatLog b{color:var(--gold)}
 #chatForm{display:flex;gap:8px}#chatForm input{margin:0;flex:1;min-width:0}#link{font-size:.85rem}
 #board.ocean .sq:not(.block):not(.portal){background:linear-gradient(150deg,#eef5fb,#c9dcea)}
@@ -179,6 +190,21 @@ function finishTurn(s){
  return note;
 }
 
+const SHAPE={
+p:'<circle cx="50" cy="55" r="17"/><path d="M38 70H62L60 76C62 94 68 106 74 116H26C32 106 38 94 40 76Z"/>',
+r:'<path d="M24 36H36V46H44V36H56V46H64V36H76V60L68 66L72 112H28L32 66L24 60Z"/>',
+n:'<path d="M30 114C30 88 52 84 50 70C42 76 34 80 26 78L20 68C28 58 34 46 46 36L48 22L58 34C76 42 82 66 74 90C72 100 72 106 74 114Z"/><circle cx="47" cy="48" r="3.5" style="fill:var(--edge)"/>',
+b:'<circle cx="50" cy="22" r="7"/><path d="M50 28C68 40 74 58 62 74H38C26 58 32 40 50 28Z"/><path d="M36 74H64L62 82C64 96 68 106 73 114H27C32 106 36 96 38 82Z"/><path d="M56 40L44 58" style="stroke:var(--edge);stroke-width:4"/>',
+q:'<circle cx="50" cy="12" r="7"/><path d="M24 30L37 46L43 22L50 44L57 22L63 46L76 30L66 68H34Z"/><path d="M33 68H67L63 78C65 94 70 106 76 114H24C30 106 35 94 37 78Z"/>',
+k:'<path d="M46 2H54V10H62V18H54V30H46V18H38V10H46Z"/><path d="M28 36C38 28 62 28 72 36L64 66H36Z"/><path d="M33 66H67L63 76C65 94 70 106 76 114H24C30 106 35 94 37 76Z"/>'};
+let uid=0;
+function art(t){const id='g'+(uid++);return `<svg viewBox="0 0 100 140" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--c2)"/><stop offset=".3" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c3)"/></linearGradient></defs><g fill="url(#${id})" style="stroke:var(--edge);stroke-width:1.6;stroke-linejoin:round">${SHAPE[t]}<ellipse cx="50" cy="128" rx="34" ry="11"/><ellipse cx="50" cy="122" rx="34" ry="10"/><ellipse cx="50" cy="114" rx="27" ry="8"/></g></svg>`;}
+function coords(){
+ const f=$('frame');f.querySelectorAll('.coord').forEach(e=>e.remove());const b=$('board');
+ for(let i=0;i<8;i++){const file='ABCDEFGH'[flipped?7-i:i],rank=flipped?i+1:8-i,col=b.children[56+i],row=b.children[i*8];
+  for(const[text,x,y]of[[file,col.offsetLeft+col.offsetWidth/2,b.offsetTop+b.offsetHeight+15],[rank,9,row.offsetTop+row.offsetHeight/2]]){
+   const e=document.createElement('span');e.className='coord';e.textContent=text;e.style.left=x+'px';e.style.top=y+'px';f.appendChild(e);}}
+}
 const G={p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'},VAL={p:100,n:320,b:330,r:500,q:900,k:20000};
 const L={en:{onTitle:'Play online with a friend',onInfo:'Sign in, send the link, and play from two phones.',login:'Sign in with Google',logout:'Sign out',invite:'Create invite link',join:'Join the game',waitFriend:'Send this link to your friends. The game starts when all seats are filled.',copy:'Share link',chat:'Chat',send:'Send',opp2:'Waiting for your opponent…',full:'This game is already full.',nogame:'This invite link is not valid.',err:'Something went wrong: ',invite4:'Create 2 vs 2 link (4 players)',chooseTeam:'Choose your team',teamW:'⚪ White team',teamB:'⚫ Black team',everyone:'Everyone',myTeam:'My team',partner:'Your teammate is moving…',leader:'🏆 Leaderboard',leaderNote:'Top 10 by online wins (games of 10+ moves).',winsN:'wins',noRanks:'No wins yet. Be the first!',b1:'🌱 Beginner',b5:'⚔️ Fighter',b10:'🏰 Commander',b25:'👑 King',noBadge:'No badge yet',nextAt:'Followers needed for the next badge:',ocean:'Ocean board',golden:'Golden pieces',followers:'Followers',following:'Following',follow:'➕ Follow',unfollow:'✓ Following',shareMe:'Share my profile',close:'Close',signFirst:'Sign in to follow',special:'Special Mode',specialInfo:'Special Mode ON adds: Secret Powers and a Board Storm every 5 moves.',newGame:'New game',seeBoard:'See the board',title:'Power Storm',jodiN:'Team Play (2 vs 2)',shaktiN:'Secret Powers',toofanN:'Board Storm',tag:'Classic chess with friends',streak:'Daily streak',coins:'Coins',wins:'Wins',goals:'Daily goals',local:'Progress is saved on this device only.',opp:'Choose your opponent',vsC:'Computer',vsF:'Friends',easy:'Easy',medium:'Medium',hard:'Hard',nameW:'White player',nameB:'Black player',mateW:"White's partner",mateB:"Black's partner",jodi:'Teammates take turns moving. No discussing moves!',rules:'Game modes',shakti:'Each side secretly picks one power to use once per game.',toofan:'Every 5 moves, two squares are blocked and two portals open.',start:'Start game',secret:'Keep your choice hidden from your opponent.',ready:'Show me the powers',pick:'choose your power',flip:'⟳ Flip board',resign:'⚑ Resign',menu:'Menu',power:'⚡ Use power',used:'⚡ Power used',turn:"'s turn",storm:'Next storm in',mv:'move(s)',think:'Computer is thinking…',tap:'Tap a piece to move.',check:'Check!',stormMsg:'🌪️ Storm! The board changed.',frozen:'❄️ This piece is frozen.',froze:'❄️ Frozen. Now make your move.',promo:'Promote to:',mate:'wins by checkmate! ♛',res:'wins by resignation',stale:'Draw (stalemate)',bare:'Draw (only kings left)',white:'White',black:'Black',comp:'Computer',g_play:'Finish one game (10+ moves)',g_take:'Capture 8 pieces against the computer',g_power:'Use a power',g_win:'Beat the computer',p:'Pawn',n:'Knight',b:'Bishop',r:'Rook',q:'Queen',k:'King',back:['Pawn Retreat','Move one of your pawns back 1 square. Counts as your move.'],freeze:['Freeze','Freeze an enemy piece (not the King) for its next turn, then make your move.'],revive:['Knight Returns','Bring a lost knight back to your first 2 rows. Counts as your move.']},
 hi:{onTitle:'Dost ke saath online khelo',onInfo:'Login karo, link bhejo, do phone se khelo.',login:'Google se login karo',logout:'Logout',invite:'Invite link banao',join:'Game join karo',waitFriend:'Yeh link dosto ko bhejo. Sab seat bharte hi game shuru hoga.',copy:'Link bhejo',chat:'Chat',send:'Bhejo',opp2:'Dost ki chaal ka intezaar…',full:'Is game mein dono jagah bhar chuki hain.',nogame:'Yeh invite link sahi nahi hai.',err:'Kuch gadbad hui: ',invite4:'2 vs 2 link banao (4 player)',chooseTeam:'Apni team chuno',teamW:'⚪ Safed team',teamB:'⚫ Kaali team',everyone:'Sab',myTeam:'Meri team',partner:'Saathi ki chaal hai…',leader:'🏆 Leaderboard',leaderNote:'Online jeet ke hisaab se top 10 (10+ chaal wale game).',winsN:'jeet',noRanks:'Abhi koi jeet nahi. Pehle aap jeeto!',b1:'🌱 Beginner',b5:'⚔️ Fighter',b10:'🏰 Commander',b25:'👑 King',noBadge:'Abhi koi badge nahi',nextAt:'Agle badge ke liye aur followers:',ocean:'Neela board',golden:'Sunehre piece',followers:'Followers',following:'Following',follow:'➕ Follow karo',unfollow:'✓ Follow kiya hua',shareMe:'Meri profile bhejo',close:'Band karo',signFirst:'Follow ke liye login karo',special:'Special Mode',specialInfo:'Special Mode ON karne par: gupt powers aur har 5 chaal baad Board Storm.',newGame:'Naya game',seeBoard:'Board dekho',title:'Shakti Toofan',jodiN:'Jodi (2 vs 2)',shaktiN:'Shakti',toofanN:'Toofan',tag:'Dosto ke saath classic chess',streak:'Din ki streak',coins:'Coins',wins:'Jeet',goals:'Aaj ke goals',local:'Progress sirf isi device par save hoti hai.',opp:'Saamne kaun',vsC:'Computer se',vsF:'Dost se',easy:'Aasan',medium:'Medium',hard:'Mushkil',nameW:'Safed player',nameB:'Kaala player',mateW:'Safed ka saathi',mateB:'Kaale ka saathi',jodi:'Saathi bari-bari chalte hain. Baat mana hai!',rules:'Special rules',shakti:'Har team ek gupt power chunti hai, ek baar chalegi.',toofan:'Har 5 chaal baad 2 khaane band, 2 portal khulte hain.',start:'Game shuru karo',secret:'Doosri team na dekhe.',ready:'Main tayyar hoon, powers dikhao',pick:'power chuno',flip:'⟳ Ghumao',resign:'⚑ Haar maano',menu:'Menu',power:'⚡ Meri Shakti',used:'⚡ Shakti use ho gayi',turn:' ki chaal',storm:'Toofan',mv:'chaal baad',think:'Computer soch raha hai…',tap:'Piece par tap karo.',check:'Shah!',stormMsg:'🌪️ Toofan aaya! Board badal gaya.',frozen:'❄️ Yeh piece jama hua hai.',froze:'❄️ Freeze lag gaya. Ab apni chaal chalo.',promo:'Pyada kya banega:',mate:'checkmate se jeeta! ♛',res:'jeeta (saamne wale ne haar maani)',stale:'Barabari (stalemate)',bare:'Barabari (sirf Raja bache)',white:'Safed',black:'Kaala',comp:'Computer',g_play:'1 game poora karo (10+ chaal)',g_take:'Computer ke 8 pieces maaro',g_power:'Ek power use karo',g_win:'Computer ko harao',p:'Pyada',n:'Ghoda',b:'Oont',r:'Haathi',q:'Wazir',k:'Raja',back:['Ulta Pyada','Apna ek pyada 1 khaana peeche le jao. Yeh aapki chaal ginegi.'],freeze:['Freeze','Dushman ka ek piece (Raja nahi) 1 chaal ke liye jama do, phir apni chaal chalo.'],revive:['Ghoda Wapsi','Mara hua ghoda apni pehli 2 line mein wapas lao. Yeh aapki chaal ginegi.']}};
@@ -267,7 +293,7 @@ function commit(m){
  if(S.over)gameOver();else sfx(note.includes('storm')?'storm':note==='check'?'check':victim?'take':'move');
  render();if(online)window.net.push();
  if(m.from){const to=document.querySelector(`[data-n="${end[0]*8+end[1]}"] .p`),from=document.querySelector(`[data-n="${m.from[0]*8+m.from[1]}"]`);
-  if(to&&to.animate){const a=from.getBoundingClientRect(),b=to.parentElement.getBoundingClientRect();to.animate([{transform:`translate(${a.x-b.x}px,${a.y-b.y}px)`},{transform:'none'}],{duration:220,easing:'ease-out'});}}
+  if(to&&to.animate){const sqTo=to.parentElement;to.animate([{transform:`translate(${from.offsetLeft-sqTo.offsetLeft}px,${from.offsetTop-sqTo.offsetTop}px)`},{transform:'none'}],{duration:220,easing:'ease-out'});}}
  next();
 }
 function next(){clearTimeout(timer);if(!online&&cpu&&S&&!S.over&&!human())timer=setTimeout(cpuTurn,450);}
@@ -304,11 +330,12 @@ function render(){
   if(sel&&sel[0]===r&&sel[1]===c)d.classList.add('sel');
   if(vis.some(m=>m.to[0]===r&&m.to[1]===c))d.classList.add('hint');
   if(p){if(chk&&p.t==='k'&&p.c===S.turn)d.classList.add('chk');
-   const s=document.createElement('span');s.className='p '+p.c;s.textContent=G[p.t]+'\uFE0E';
+   const s=document.createElement('span');s.className='p '+p.c;s.innerHTML=art(p.t);s.style.zIndex=1+(i>>3);
    const f=S.frozen||S.pending;if(f&&f[0]===r&&f[1]===c)s.classList.add('frozen');d.appendChild(s);}
   d.setAttribute('aria-label','abcdefgh'[c]+(8-r)+(p?' '+sideName(p.c)+' '+T(p.t):''));
   d.onclick=()=>tap(r,c);el.appendChild(d);
  }
+ coords();
  bar($('barTop'),flipped?'w':'b');bar($('barBot'),flipped?'b':'w');
  const o=S.over;
  $('turn').textContent=o?(o.win?`${cpu&&o.win==='b'?T('comp'):sideName(o.win)} ${T(o.why==='mate'?'mate':'res')}`:T(o.why)):`${cpu&&S.turn==='b'?T('comp'):who()}${T('turn')}`+(S.T?` · ${T('storm')} ${Math.ceil((10-S.ply%10)/2)} ${T('mv')}`:'');
@@ -328,7 +355,7 @@ function choose(col){
  ready.onclick=()=>{box.textContent='';for(const k of['back','freeze','revive']){const b=document.createElement('button');b.className='main';b.textContent=T(k)[0]+': '+T(k)[1];
   b.onclick=()=>{S.power[col]=k;if(col==='w'&&!cpu)choose('b');else{$('pick').classList.add('hide');begin();}};box.appendChild(b);}};
 }
-function begin(){document.body.classList.add('playing');$('game').classList.remove('hide');note='tap';render();}
+function begin(){document.body.classList.add('playing');$('game').classList.remove('hide');setTimeout(()=>S&&coords());note='tap';render();}
 function words(){
  document.documentElement.lang=lang==='en'?'en':'hi-Latn';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
